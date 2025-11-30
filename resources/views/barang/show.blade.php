@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
     <style>
         body { font-family: "Lexend"; padding: 20px; 
-        height: 100vh;
+        height: 90vh;
         display: flex;
         justify-content: center;  
         align-items: center;       
@@ -68,7 +68,7 @@
             <div class="value">Rp {{ number_format($barang->stok * $barang->harga, 0, ',', '.') }}</div>
         </div>
         
-        <a href="/barang" class="btn">Kembali</a>
+        <a href="/barang" class="btn">Back</a>
     </div>
     @else
     <p>Barang tidak ditemukan</p>
