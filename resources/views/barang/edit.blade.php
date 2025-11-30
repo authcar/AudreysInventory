@@ -17,6 +17,15 @@
         .form-container { max-width: 500px; background: #f9f9f9; padding: 30px; border-radius: 20px; border: 5px solid #ea84c9; }
         label { display: block; margin-top: 15px; font-weight: bold; }
         input { border: 1px solid #571089; width: 100%; padding: 10px; margin-top: 5px; border-radius: 4px; box-sizing: border-box; }
+        .judul {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .HeartGif{
+            width: 70px;
+            height: auto;
+        }
         .btn {
             transition: transform 0.2s ease;
             box-shadow: 0 3px 6px rgba(0,0,0,0.15); 
@@ -34,7 +43,11 @@
 </head>
 <body>
     <div class="form-container">
-        <h1>Edit Item</h1>
+        <div class="judul">
+            <h1>Edit Item</h1>
+            <img src="{{ asset('/images/write.gif')}}" class="HeartGif">  
+        </div>
+
         <form action="/barang/{{ $barang->id }}" method="POST">
             @csrf
             @method('PUT')

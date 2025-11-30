@@ -18,6 +18,15 @@
         .detail-item {  border-radius: 3px;border: 1px solid #571089; margin: 15px 0; padding: 10px; background: white; border-left: 4px solid palevioletred; }
         .label { font-weight: bold; color: #555; }
         .value { font-size: 18px; margin-top: 5px; }
+        .judul {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .HeartGif{
+            width: 70px;
+            height: auto;
+        }
         .btn {
             transition: transform 0.2s ease;
             box-shadow: 0 3px 6px rgba(0,0,0,0.15); 
@@ -35,7 +44,10 @@
     
     @if($barang)
     <div class="detail-card">
-        <h1>Details</h1>
+        <div class="judul">
+            <h1>Details</h1>
+            <img src="{{ asset('/images/kucing.gif')}}" class="HeartGif">
+        </div>
         <div class="detail-item">
             <div class="label">Name:</div>
             <div class="value">{{ $barang->nama }}</div>

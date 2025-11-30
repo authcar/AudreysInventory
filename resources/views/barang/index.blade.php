@@ -2,6 +2,7 @@
 <html>
 <head>
     <title>Daftar Barang</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Lexend:wght@100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
@@ -19,6 +20,15 @@
         th { border: 3px solid #571089; padding: 12px; text-align: left; }
         td { border: 3px solid #571089; padding: 12px; text-align: center; }
         th { background-color: #f9b4ed; color: #571089; }
+        .judul {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .HeartGif{
+            width: 50px;
+            height: auto;
+        }
         .btn {
             transition: transform 0.2s ease;
             box-shadow: 0 3px 6px rgba(0,0,0,0.15); 
@@ -37,7 +47,12 @@
     </style>
 </head>
 <body>
-    <h1>Audrey's Corner</h1>
+    <div class="judul">
+        <img src="{{ asset('/images/heartgif.gif')}}" class="HeartGif">
+        <h1>Audrey's Corner</h1>
+        <img src="{{ asset('/images/heartgif.gif')}}" class="HeartGif">
+    </div>
+    
     <a href="/barang/create" class="btn btn-tambah">+ Add Item</a>
     
     <table>
@@ -61,10 +76,10 @@
                     <a href="/barang/{{ $barang->id }}" class="btn btn-detail">Detail</a>
                     <a href="/barang/{{ $barang->id }}/edit" class="btn btn-edit">Edit</a>
                     
-                    <form action="/barang/{{ $barang->id }}" method="POST" style="display:inline;">
+                    <form id="deleteForm{{ $barang->id }}" action="/barang/{{ $barang->id }}" method="POST" style="display:inline;">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-hapus" onclick="return confirm('Yakin hapus barang ini?')">Delete</button>
+                        <button type="button" class="btn btn-hapus" onclick="confirmDelete({{ $barang->id }})">Delete</button>
                     </form>
                 </td>
             </tr>
@@ -75,5 +90,26 @@
             @endforelse
         </tbody>
     </table>
+    
 </body>
+<script>
+function confirmDelete(id) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        imageUrl: '{{ asset("/images/shock.gif") }}',
+        imageWidth: 200,
+        imageHeight: 200,
+        showCancelButton: true,
+        confirmButtonColor: '#ff7096',
+        cancelButtonColor: '#ff477e',
+        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'Cancel'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            document.getElementById('deleteForm' + id).submit();
+        }
+    });
+}
+</script>
 </html>
